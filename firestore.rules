@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /users/{userId} {
+      allow get: if request.auth != null && request.auth.token.email_verified == true && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string && request.resource.data.email.size() <= 160
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /orders/{orderId} {
+      allow get, list: if request.auth != null
+        && request.auth.token.email_verified == true
+        && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 25
+        && request.resource.data.total is number && request.resource.data.total >= 0
+        && request.resource.data.status == 'Confirmado'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null
+        && request.auth.token.email_verified == true
+        && resource.data.userId == request.auth.uid
+        && resource.data.status != 'Concluído'
+        && resource.data.status != 'Cancelado'
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.status == 'Cancelado'
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /serviceRequests/{requestId} {
+      allow get, list: if request.auth != null
+        && request.auth.token.email_verified == true
+        && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.title is string && request.resource.data.title.size() <= 140
+        && request.resource.data.estimatedPrice is number && request.resource.data.estimatedPrice >= 0
+        && request.resource.data.status == 'Aguardando Análise'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null
+        && request.auth.token.email_verified == true
+        && resource.data.userId == request.auth.uid
+        && resource.data.status != 'Concluído'
+        && resource.data.status != 'Cancelado'
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.status == 'Cancelado'
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Dados cadastrais privados do cliente autenticado.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "documentNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cep": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido de compra de hardware, software ou locação de equipamentos.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "items": {
+          "type": "array",
+          "description": "Lista limitada de até 25 itens do pedido."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingCost": {
+          "type": "number"
+        },
+        "shippingMethod": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "cep": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["PIX", "Cartão Corporativo", "Boleto Bancário"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmado", "Em preparação", "Enviado", "Concluído", "Cancelado"]
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerAddress": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "items",
+        "subtotal",
+        "shippingCost",
+        "shippingMethod",
+        "total",
+        "paymentMethod",
+        "status",
+        "customerName",
+        "customerAddress",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Solicitação e agendamento de serviços técnicos de TI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "serviceType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "equipmentDetails": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["Normal", "Urgente", "Crítica"]
+        },
+        "estimatedPrice": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Aguardando Análise", "Agendado", "Em Atendimento", "Concluído", "Cancelado"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "protocol",
+        "serviceType",
+        "title",
+        "equipmentDetails",
+        "preferredDate",
+        "urgency",
+        "estimatedPrice",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil cadastral privado do cliente autenticado."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos realizados pelo usuário autenticado."
+    },
+    "/serviceRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Ordens de serviço e agendamentos técnicos do usuário autenticado."
+    }
+  }
+}

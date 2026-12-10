@@ -1,0 +1,8 @@
+{
+  "name": "Vértice TI — Comércio, Serviços e Locação de Informática",
+  "description": "Plataforma completa de e-commerce de tecnologia: venda de hardware e softwares, hospedagem, assistência técnica, consultoria e locação de equipamentos corporativos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
