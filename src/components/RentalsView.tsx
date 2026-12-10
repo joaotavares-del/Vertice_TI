@@ -110,12 +110,12 @@ export function RentalsView({ onAddRentalToCart }: RentalsViewProps) {
               key={item.id}
               className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white sm:flex-row"
             >
-              <div className="sm:w-2/5">
+              <div className="shrink-0 overflow-hidden sm:w-2/5">
                 <VisualMedia
                   src={item.image}
                   alt={item.name}
                   visualKind={item.visualKind}
-                  aspectClass="aspect-[4/3] sm:h-full"
+                  aspectClass="aspect-[4/3] w-full sm:aspect-auto sm:h-full"
                 />
               </div>
 

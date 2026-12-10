@@ -91,7 +91,11 @@ export function HomeView({
 
           <div className="relative min-h-[280px] bg-slate-100 lg:col-span-6 lg:min-h-[480px]">
             <img
-              src={HERO_WORKSTATION_IMAGE}
+              src={
+                HERO_WORKSTATION_IMAGE.startsWith('/src/assets/')
+                  ? `${import.meta.env.BASE_URL}${HERO_WORKSTATION_IMAGE.slice(1)}`
+                  : HERO_WORKSTATION_IMAGE
+              }
               alt="Estação de trabalho corporativa Vértice TI com monitor calibrado e teclado mecânico"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover"

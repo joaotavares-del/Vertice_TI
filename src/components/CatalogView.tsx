@@ -277,12 +277,13 @@ export function CatalogView({
             </button>
 
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="bg-slate-100 lg:col-span-6">
+              <div className="overflow-hidden bg-slate-100 lg:col-span-6">
                 <VisualMedia
+                  key={selectedProduct.id}
                   src={selectedProduct.image}
                   alt={selectedProduct.name}
                   visualKind={selectedProduct.visualKind}
-                  aspectClass="aspect-[4/3] lg:h-full"
+                  aspectClass="aspect-[4/3] w-full lg:aspect-auto lg:h-full"
                 />
               </div>
 

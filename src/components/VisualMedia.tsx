@@ -83,7 +83,7 @@ export function VisualMedia({
   if (!src || hasError) {
     return (
       <div
-        className={`${aspectClass} relative flex flex-col items-center justify-center overflow-hidden bg-slate-100 p-6 text-center ${className}`}
+        className={`${aspectClass} relative flex w-full flex-col items-center justify-center overflow-hidden bg-slate-100 p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
@@ -115,7 +115,7 @@ export function VisualMedia({
     : src;
 
   return (
-    <div className={`${aspectClass} relative overflow-hidden bg-slate-100 ${className}`}>
+    <div className={`${aspectClass} relative w-full overflow-hidden bg-slate-100 ${className}`}>
       <img
         src={resolvedSrc}
         alt={alt}
